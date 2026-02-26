@@ -1,0 +1,68 @@
+{% extends 'base_admin.html' %}
+{% block content %}
+<div class="page-header">
+  <h1>⚙️ Manage Skills</h1>
+  <p>Add, edit, or remove your technical skills</p>
+</div>
+<div class="card">
+  <h3>➕ Add New Skill</h3>
+  <form method="POST">
+    <input type="hidden" name="action" value="add">
+    <div class="form-row">
+      <div class="form-group"><label>Skill Name</label><input type="text" name="name" placeholder="e.g. Python" required></div>
+      <div class="form-group"><label>Proficiency Level (0-100)</label><input type="number" name="level" min="0" max="100" value="80" required></div>
+    </div>
+    <button type="submit" class="btn btn-primary">➕ Add Skill</button>
+  </form>
+</div>
+<div class="card">
+  <h3>📋 All Skills</h3>
+  <table class="table">
+    <thead><tr><th>#</th><th>Skill</th><th>Level</th><th>Progress</th><th>Actions</th></tr></thead>
+    <tbody>
+    {% for i, skill in data.skills|enumerate %}
+    <tr>
+      <td style="color:#64748b;font-family:'JetBrains Mono',monospace">{{i+1}}</td>
+      <td><strong>{{skill.name}}</strong></td>
+      <td><span class="badge badge-green">{{skill.level}}%</span></td>
+      <td style="width:200px"><div class="skill-bar"><div class="skill-fill" style="width:{{skill.level}}%"></div></div></td>
+      <td>
+        <button class="btn btn-edit" onclick="openEditSkill({{i}},'{{skill.name}}',{{skill.level}})">✏️ Edit</button>
+        <form method="POST" style="display:inline">
+          <input type="hidden" name="action" value="delete">
+          <input type="hidden" name="index" value="{{i}}">
+          <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Delete {{skill.name}}?')">🗑️</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<div class="modal-overlay" id="editModal">
+  <div class="modal">
+    <h3>✏️ Edit Skill</h3>
+    <form method="POST" id="editForm">
+      <input type="hidden" name="action" value="update">
+      <input type="hidden" name="index" id="editIndex">
+      <div class="form-group"><label>Skill Name</label><input type="text" name="name" id="editName" required></div>
+      <div class="form-group"><label>Level (0-100)</label><input type="number" name="level" id="editLevel" min="0" max="100" required></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger" onclick="closeModal()">Cancel</button>
+        <button type="submit" class="btn btn-primary">💾 Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+<script>
+function openEditSkill(i,name,level){
+  document.getElementById('editIndex').value=i;
+  document.getElementById('editName').value=name;
+  document.getElementById('editLevel').value=level;
+  document.getElementById('editModal').classList.add('active');
+}
+function closeModal(){document.getElementById('editModal').classList.remove('active')}
+document.getElementById('editModal').addEventListener('click',function(e){if(e.target===this)closeModal()})
+</script>
+{% endblock %}

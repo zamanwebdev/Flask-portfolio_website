@@ -1,0 +1,125 @@
+{
+  "profile": {
+    "name": "Syed Zaman Mostafiz",
+    "title": "Python Flask & Django Web Developer",
+    "tagline": "Building powerful web applications with Python",
+    "email": "zamanwebdev@gmail.com",
+    "phone": "01518313365",
+    "location": "Dhaka, Bangladesh",
+    "github": "https://github.com/zamanwebdev",
+    "linkedin": "https://linkedin.com/in/username",
+    "about": "I am a passionate Python web developer with expertise in Flask and Django frameworks. I love building scalable, efficient web applications and RESTful APIs. With a strong foundation in backend development, I create robust solutions that solve real-world problems."
+  },
+  "skills": [
+    {
+      "name": "Python",
+      "level": 95
+    },
+    {
+      "name": "Django",
+      "level": 90
+    },
+    {
+      "name": "Flask",
+      "level": 92
+    },
+    {
+      "name": "REST API",
+      "level": 88
+    },
+    {
+      "name": "PostgreSQL",
+      "level": 80
+    },
+    {
+      "name": "MySQL",
+      "level": 82
+    },
+    {
+      "name": "HTML/CSS",
+      "level": 75
+    },
+    {
+      "name": "JavaScript",
+      "level": 70
+    },
+    {
+      "name": "Docker",
+      "level": 65
+    },
+    {
+      "name": "Git",
+      "level": 85
+    }
+  ],
+  "projects": [
+    {
+      "id": 1,
+      "title": "E-Commerce Platform",
+      "description": "A full-featured e-commerce platform built with Django, featuring user authentication, product management, cart system, and payment integration.",
+      "tech": [
+        "Django",
+        "PostgreSQL",
+        "Redis",
+        "Stripe"
+      ],
+      "github": "https://github.com/username/ecommerce",
+      "live": "https://ecommerce-demo.com"
+    },
+    {
+      "id": 2,
+      "title": "REST API Service",
+      "description": "A scalable RESTful API built with Flask for a mobile application, with JWT authentication, rate limiting, and comprehensive documentation.",
+      "tech": [
+        "Flask",
+        "MySQL",
+        "JWT",
+        "Swagger"
+      ],
+      "github": "https://github.com/username/api",
+      "live": "https://api-demo.com"
+    },
+    {
+      "id": 3,
+      "title": "Task Management System",
+      "description": "A collaborative task management web app with real-time updates using WebSockets, built with Django Channels.",
+      "tech": [
+        "Django",
+        "WebSockets",
+        "Celery",
+        "Redis"
+      ],
+      "github": "https://github.com/username/taskmanager",
+      "live": "https://tasks-demo.com"
+    }
+  ],
+  "experience": [
+    {
+      "id": 1,
+      "company": "Tech Solutions Ltd.",
+      "role": "Senior Python Developer",
+      "duration": "2022 - Present",
+      "description": "Led development of multiple Django-based web applications, managed a team of 3 developers, and implemented CI/CD pipelines."
+    },
+    {
+      "id": 2,
+      "company": "WebCraft Agency",
+      "role": "Python Backend Developer",
+      "duration": "2020 - 2022",
+      "description": "Developed RESTful APIs using Flask, integrated third-party services, and optimized database queries for performance."
+    }
+  ],
+  "education": [
+    {
+      "id": 1,
+      "degree": "B.Sc. in Computer Science",
+      "institution": "University of Dhaka",
+      "year": "2016 - 2020",
+      "result": "CGPA: 3.75/4.00"
+    }
+  ],
+  "admin": {
+    "username": "admin",
+    "password": "3366991313"
+  }
+}

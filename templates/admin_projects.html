@@ -1,0 +1,80 @@
+{% extends 'base_admin.html' %}
+{% block content %}
+<div class="page-header">
+  <h1>📁 Manage Projects</h1>
+  <p>Add, edit, or remove your portfolio projects</p>
+</div>
+<div class="card">
+  <h3>➕ Add New Project</h3>
+  <form method="POST">
+    <input type="hidden" name="action" value="add">
+    <div class="form-row">
+      <div class="form-group"><label>Project Title</label><input type="text" name="title" placeholder="e.g. E-Commerce Platform" required></div>
+      <div class="form-group"><label>Tech Stack (comma separated)</label><input type="text" name="tech" placeholder="Django, PostgreSQL, Redis"></div>
+    </div>
+    <div class="form-group"><label>Description</label><textarea name="description" placeholder="Describe your project..."></textarea></div>
+    <div class="form-row">
+      <div class="form-group"><label>GitHub URL</label><input type="url" name="github" placeholder="https://github.com/..."></div>
+      <div class="form-group"><label>Live Demo URL</label><input type="url" name="live" placeholder="https://..."></div>
+    </div>
+    <button type="submit" class="btn btn-primary">➕ Add Project</button>
+  </form>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+{% for p in data.projects %}
+<div class="card" style="border-color:#7c3aed22">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px">
+    <h3 style="color:#a78bfa">{{p.title}}</h3>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-edit" onclick="openEdit({{p.id}},'{{p.title|e}}','{{p.description|e}}','{{p.tech|join(',')|e}}','{{p.github}}','{{p.live}}')">✏️</button>
+      <form method="POST" style="display:inline">
+        <input type="hidden" name="action" value="delete">
+        <input type="hidden" name="project_id" value="{{p.id}}">
+        <button class="btn btn-danger btn-sm" onclick="return confirm('Delete this project?')">🗑️</button>
+      </form>
+    </div>
+  </div>
+  <p style="color:#94a3b8;font-size:13px;margin-bottom:12px">{{p.description[:100]}}...</p>
+  <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px">
+    {% for t in p.tech %}<span class="badge badge-purple">{{t}}</span>{% endfor %}
+  </div>
+  <div style="display:flex;gap:10px">
+    {% if p.github %}<a href="{{p.github}}" target="_blank" style="color:#64748b;font-size:12px;text-decoration:none">🐙 GitHub</a>{% endif %}
+    {% if p.live %}<a href="{{p.live}}" target="_blank" style="color:#00ff88;font-size:12px;text-decoration:none">🌐 Live</a>{% endif %}
+  </div>
+</div>
+{% endfor %}
+</div>
+
+<div class="modal-overlay" id="editModal">
+  <div class="modal">
+    <h3>✏️ Edit Project</h3>
+    <form method="POST">
+      <input type="hidden" name="action" value="update">
+      <input type="hidden" name="project_id" id="eId">
+      <div class="form-group"><label>Title</label><input type="text" name="title" id="eTitle" required></div>
+      <div class="form-group"><label>Description</label><textarea name="description" id="eDesc"></textarea></div>
+      <div class="form-group"><label>Tech Stack (comma separated)</label><input type="text" name="tech" id="eTech"></div>
+      <div class="form-group"><label>GitHub URL</label><input type="url" name="github" id="eGh"></div>
+      <div class="form-group"><label>Live URL</label><input type="url" name="live" id="eLive"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger" onclick="closeModal()">Cancel</button>
+        <button type="submit" class="btn btn-primary">💾 Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+<script>
+function openEdit(id,title,desc,tech,gh,live){
+  document.getElementById('eId').value=id;
+  document.getElementById('eTitle').value=title;
+  document.getElementById('eDesc').value=desc;
+  document.getElementById('eTech').value=tech;
+  document.getElementById('eGh').value=gh;
+  document.getElementById('eLive').value=live;
+  document.getElementById('editModal').classList.add('active');
+}
+function closeModal(){document.getElementById('editModal').classList.remove('active')}
+document.getElementById('editModal').addEventListener('click',function(e){if(e.target===this)closeModal()})
+</script>
+{% endblock %}

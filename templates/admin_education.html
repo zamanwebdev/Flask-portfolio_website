@@ -1,0 +1,70 @@
+{% extends 'base_admin.html' %}
+{% block content %}
+<div class="page-header">
+  <h1>🎓 Education</h1>
+  <p>Manage your educational background</p>
+</div>
+<div class="card">
+  <h3>➕ Add Education</h3>
+  <form method="POST">
+    <input type="hidden" name="action" value="add">
+    <div class="form-row">
+      <div class="form-group"><label>Degree / Certificate</label><input type="text" name="degree" placeholder="B.Sc. in Computer Science" required></div>
+      <div class="form-group"><label>Institution</label><input type="text" name="institution" placeholder="University Name" required></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Year</label><input type="text" name="year" placeholder="2016 - 2020"></div>
+      <div class="form-group"><label>Result / Grade</label><input type="text" name="result" placeholder="CGPA: 3.75/4.00"></div>
+    </div>
+    <button type="submit" class="btn btn-primary">➕ Add</button>
+  </form>
+</div>
+{% for e in data.education %}
+<div class="card" style="border-left:3px solid #3b82f6">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start">
+    <div>
+      <h3 style="color:#60a5fa">{{e.degree}}</h3>
+      <p style="color:#e2e8f0;margin-top:4px">🏛️ {{e.institution}}</p>
+      <p style="color:#64748b;font-size:13px;font-family:'JetBrains Mono',monospace;margin-top:4px">📅 {{e.year}} &nbsp;|&nbsp; 🏆 {{e.result}}</p>
+    </div>
+    <div style="display:flex;gap:8px;flex-shrink:0">
+      <button class="btn btn-edit" onclick="openEdit({{e.id}},'{{e.degree|e}}','{{e.institution|e}}','{{e.year|e}}','{{e.result|e}}')">✏️ Edit</button>
+      <form method="POST" style="display:inline">
+        <input type="hidden" name="action" value="delete">
+        <input type="hidden" name="edu_id" value="{{e.id}}">
+        <button class="btn btn-danger btn-sm" onclick="return confirm('Delete?')">🗑️</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endfor %}
+<div class="modal-overlay" id="editModal">
+  <div class="modal">
+    <h3>✏️ Edit Education</h3>
+    <form method="POST">
+      <input type="hidden" name="action" value="update">
+      <input type="hidden" name="edu_id" id="eId">
+      <div class="form-group"><label>Degree</label><input type="text" name="degree" id="eDeg" required></div>
+      <div class="form-group"><label>Institution</label><input type="text" name="institution" id="eInst" required></div>
+      <div class="form-group"><label>Year</label><input type="text" name="year" id="eYear"></div>
+      <div class="form-group"><label>Result</label><input type="text" name="result" id="eRes"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger" onclick="closeModal()">Cancel</button>
+        <button type="submit" class="btn btn-primary">💾 Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+<script>
+function openEdit(id,deg,inst,year,res){
+  document.getElementById('eId').value=id;
+  document.getElementById('eDeg').value=deg;
+  document.getElementById('eInst').value=inst;
+  document.getElementById('eYear').value=year;
+  document.getElementById('eRes').value=res;
+  document.getElementById('editModal').classList.add('active');
+}
+function closeModal(){document.getElementById('editModal').classList.remove('active')}
+document.getElementById('editModal').addEventListener('click',function(e){if(e.target===this)closeModal()})
+</script>
+{% endblock %}

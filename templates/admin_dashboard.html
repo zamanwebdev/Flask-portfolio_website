@@ -1,0 +1,41 @@
+{% extends 'base_admin.html' %}
+{% block content %}
+<div class="page-header">
+  <h1>Dashboard</h1>
+  <p>Welcome back, Admin! Here's your portfolio overview.</p>
+</div>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px">
+  {% set stats = [
+    ('📁', 'Projects', data.projects|length, '#7c3aed'),
+    ('⚙️', 'Skills', data.skills|length, '#00ff88'),
+    ('💼', 'Experience', data.experience|length, '#f59e0b'),
+    ('🎓', 'Education', data.education|length, '#3b82f6')
+  ] %}
+  {% for icon, label, count, color in stats %}
+  <div class="card" style="text-align:center;border-color:{{color}}22">
+    <div style="font-size:32px">{{icon}}</div>
+    <div style="font-size:36px;font-weight:800;color:{{color}};margin:8px 0">{{count}}</div>
+    <div style="color:#64748b;font-size:13px">{{label}}</div>
+  </div>
+  {% endfor %}
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+  <div class="card">
+    <h3>👤 Profile Info</h3>
+    <p style="color:#e2e8f0;font-size:16px;font-weight:600">{{data.profile.name}}</p>
+    <p style="color:#64748b;font-size:13px;margin-top:4px">{{data.profile.title}}</p>
+    <p style="color:#64748b;font-size:13px;margin-top:4px">📧 {{data.profile.email}}</p>
+    <p style="color:#64748b;font-size:13px;margin-top:4px">📍 {{data.profile.location}}</p>
+    <a href="/admin/profile" class="btn btn-edit" style="margin-top:16px;display:inline-block;text-decoration:none">✏️ Edit Profile</a>
+  </div>
+  <div class="card">
+    <h3>⚡ Quick Actions</h3>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <a href="/admin/profile" style="display:flex;align-items:center;gap:10px;padding:12px;background:#0a0a0f;border-radius:8px;text-decoration:none;color:#e2e8f0;border:1px solid #1e1e32;transition:all 0.2s" onmouseover="this.style.borderColor='#00ff88'" onmouseout="this.style.borderColor='#1e1e32'">👤 <span>Update Profile</span></a>
+      <a href="/admin/projects" style="display:flex;align-items:center;gap:10px;padding:12px;background:#0a0a0f;border-radius:8px;text-decoration:none;color:#e2e8f0;border:1px solid #1e1e32;transition:all 0.2s" onmouseover="this.style.borderColor='#7c3aed'" onmouseout="this.style.borderColor='#1e1e32'">📁 <span>Add New Project</span></a>
+      <a href="/admin/skills" style="display:flex;align-items:center;gap:10px;padding:12px;background:#0a0a0f;border-radius:8px;text-decoration:none;color:#e2e8f0;border:1px solid #1e1e32;transition:all 0.2s" onmouseover="this.style.borderColor='#00ff88'" onmouseout="this.style.borderColor='#1e1e32'">⚙️ <span>Manage Skills</span></a>
+      <a href="/" target="_blank" style="display:flex;align-items:center;gap:10px;padding:12px;background:rgba(0,255,136,0.05);border-radius:8px;text-decoration:none;color:#00ff88;border:1px solid rgba(0,255,136,0.2)">🌐 <span>View Live Site</span></a>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,70 @@
+{% extends 'base_admin.html' %}
+{% block content %}
+<div class="page-header">
+  <h1>💼 Work Experience</h1>
+  <p>Manage your professional experience</p>
+</div>
+<div class="card">
+  <h3>➕ Add Experience</h3>
+  <form method="POST">
+    <input type="hidden" name="action" value="add">
+    <div class="form-row">
+      <div class="form-group"><label>Company</label><input type="text" name="company" required></div>
+      <div class="form-group"><label>Role / Position</label><input type="text" name="role" required></div>
+    </div>
+    <div class="form-group"><label>Duration</label><input type="text" name="duration" placeholder="e.g. 2022 - Present"></div>
+    <div class="form-group"><label>Description</label><textarea name="description"></textarea></div>
+    <button type="submit" class="btn btn-primary">➕ Add</button>
+  </form>
+</div>
+{% for e in data.experience %}
+<div class="card" style="border-left:3px solid #f59e0b">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start">
+    <div>
+      <h3 style="color:#fbbf24">{{e.company}}</h3>
+      <p style="color:#e2e8f0;margin-top:4px">{{e.role}}</p>
+      <p style="color:#64748b;font-size:13px;font-family:'JetBrains Mono',monospace;margin-top:4px">📅 {{e.duration}}</p>
+      <p style="color:#94a3b8;font-size:13px;margin-top:8px">{{e.description}}</p>
+    </div>
+    <div style="display:flex;gap:8px;flex-shrink:0">
+      <button class="btn btn-edit" onclick="openEdit({{e.id}},'{{e.company|e}}','{{e.role|e}}','{{e.duration|e}}','{{e.description|e}}')">✏️ Edit</button>
+      <form method="POST" style="display:inline">
+        <input type="hidden" name="action" value="delete">
+        <input type="hidden" name="exp_id" value="{{e.id}}">
+        <button class="btn btn-danger btn-sm" onclick="return confirm('Delete?')">🗑️</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endfor %}
+
+<div class="modal-overlay" id="editModal">
+  <div class="modal">
+    <h3>✏️ Edit Experience</h3>
+    <form method="POST">
+      <input type="hidden" name="action" value="update">
+      <input type="hidden" name="exp_id" id="eId">
+      <div class="form-group"><label>Company</label><input type="text" name="company" id="eComp" required></div>
+      <div class="form-group"><label>Role</label><input type="text" name="role" id="eRole" required></div>
+      <div class="form-group"><label>Duration</label><input type="text" name="duration" id="eDur"></div>
+      <div class="form-group"><label>Description</label><textarea name="description" id="eDesc"></textarea></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger" onclick="closeModal()">Cancel</button>
+        <button type="submit" class="btn btn-primary">💾 Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+<script>
+function openEdit(id,comp,role,dur,desc){
+  document.getElementById('eId').value=id;
+  document.getElementById('eComp').value=comp;
+  document.getElementById('eRole').value=role;
+  document.getElementById('eDur').value=dur;
+  document.getElementById('eDesc').value=desc;
+  document.getElementById('editModal').classList.add('active');
+}
+function closeModal(){document.getElementById('editModal').classList.remove('active')}
+document.getElementById('editModal').addEventListener('click',function(e){if(e.target===this)closeModal()})
+</script>
+{% endblock %}
